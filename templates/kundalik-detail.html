@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ kundalik.sarlavha }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>{{ kundalik.sarlavha }}</h2>
+    <p><strong>Yaratilgan sana:</strong> {{ kundalik.yaratilgan_sana }}</p>
+    <p><strong>Muallif:</strong> {{ kundalik.muallif.get_full_name|default:kundalik.muallif.username }}</p>
+    <p><strong>Kayfiyat:</strong> {{ kundalik.get_kayfiyat_display }}</p>
+    <p><strong>Maqomi:</strong> {% if kundalik.muhim %}<b style="color: red;">Muhim</b>{% else %}Oddiy{% endif %}</p>
+    <hr>
+    <p>{{ kundalik.matn|linebreaks }}</p>
+</div>
+
+<div>
+    <a href="{% url 'kundalik_update' kundalik.pk %}" class="btn btn-warning">Tahrirlash</a>
+    <a href="{% url 'kundalik_delete' kundalik.pk %}" class="btn btn-danger">O'chirish</a>
+    <a href="{% url 'kundalik_list' %}" class="btn btn-secondary">Orqaga</a>
+</div>
+{% endblock %}

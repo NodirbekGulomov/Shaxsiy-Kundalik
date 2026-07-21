@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Bosh sahifa{% endblock %}
+
+{% block content %}
+<h2>Xush kelibsiz, {{ user.first_name }} {{ user.last_name }}!</h2>
+<p><b>Username:</b> {{ user.username }}</p>
+<p><b>Jami kundalik yozuvlaringiz:</b> {{ yozuvlar_soni }} ta</p>
+
+<a href="{% url 'kundalik_create' %}" class="btn">Yangi kundalik qo'shish</a>
+
+<hr>
+
+<h3>Oxirgi 5 ta yozuv</h3>
+{% if songi_yozuvlar %}
+    {% for yozuv in songi_yozuvlar %}
+        <div class="card">
+            <h4><a href="{% url 'kundalik_detail' yozuv.pk %}">{{ yozuv.sarlavha }}</a></h4>
+            <p><strong>Sana:</strong> {{ yozuv.yaratilgan_sana }}</p>
+            <p><strong>Kayfiyat:</strong> {{ yozuv.get_kayfiyat_display }}</p>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>Hali hech qanday yozuv kiritilmadi.</p>
+{% endif %}
+{% endblock %}

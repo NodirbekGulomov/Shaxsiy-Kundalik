@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Tahrirlash - {{ form.instance.sarlavha }}{% endblock %}
+
+{% block content %}
+<h2>Kundalikni tahrirlash</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-warning">Yangilash</button>
+    <a href="{% url 'kundalik_detail' form.instance.pk %}" class="btn btn-secondary">Bekor qilish</a>
+</form>
+{% endblock %}

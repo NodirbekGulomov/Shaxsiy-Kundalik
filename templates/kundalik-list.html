@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Mening kundaliklarim{% endblock %}
+
+{% block content %}
+<h2>Mening kundaliklarim</h2>
+<a href="{% url 'kundalik_create' %}" class="btn">+ Yangi qo'shish</a>
+<br><br>
+
+{% if kundaliklar %}
+    {% for kundalik in kundaliklar %}
+        <div class="card">
+            <h3>{{ kundalik.sarlavha }}</h3>
+            <p><strong>Kayfiyat:</strong> {{ kundalik.get_kayfiyat_display }}</p>
+            <p><strong>Turi:</strong> {% if kundalik.muhim %}<b style="color: red;">Muhim</b>{% else %}Oddiy{% endif %}</p>
+            <p><strong>Sana:</strong> {{ kundalik.yaratilgan_sana }}</p>
+            
+            <div>
+                <a href="{% url 'kundalik_detail' kundalik.pk %}" class="btn">Batafsil</a>
+                <a href="{% url 'kundalik_update' kundalik.pk %}" class="btn btn-warning">Tahrirlash</a>
+                <a href="{% url 'kundalik_delete' kundalik.pk %}" class="btn btn-danger">O'chirish</a>
+            </div>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>Kundaliklar topilmadi.</p>
+{% endif %}
+{% endblock %}
